@@ -1,6 +1,6 @@
 # BrainING — privacy and support
 
-Static Ukrainian and English pages for GitHub Pages. No build step, package
+Static English (default) and Ukrainian pages for GitHub Pages. No build step, package
 installation, external fonts, website analytics, or account registration.
 
 Developer: **Borys Zinkovych**  
@@ -8,15 +8,21 @@ Support: **braining.mobile.app@gmail.com**
 
 ## Pages
 
-Expected addresses after enabling GitHub Pages for this repository:
+Primary production addresses (English is the default):
 
-| Page | Ukrainian | English |
+| Page | English (default) | Ukrainian |
 | --- | --- | --- |
-| Home | https://brainingmobileapp-star.github.io/braining-legal/ | https://brainingmobileapp-star.github.io/braining-legal/en/ |
-| Privacy | https://brainingmobileapp-star.github.io/braining-legal/privacy/ | https://brainingmobileapp-star.github.io/braining-legal/en/privacy/ |
-| Support | https://brainingmobileapp-star.github.io/braining-legal/support/ | https://brainingmobileapp-star.github.io/braining-legal/en/support/ |
+| Home | https://brainingmobileapp-star.github.io/braining-legal/ | https://brainingmobileapp-star.github.io/braining-legal/uk/ |
+| Privacy | https://brainingmobileapp-star.github.io/braining-legal/privacy/ | https://brainingmobileapp-star.github.io/braining-legal/uk/privacy/ |
+| Support | https://brainingmobileapp-star.github.io/braining-legal/support/ | https://brainingmobileapp-star.github.io/braining-legal/uk/support/ |
 
-These are planned production addresses, not proof that publication has happened.
+The previously published `/en/`, `/en/privacy/`, and `/en/support/` addresses
+remain working English aliases. Their canonical links point to the primary
+English URLs. The language switch keeps visitors on the corresponding page;
+English appears first. No browser-language detection or language cookies are used.
+
+Source changes appear online after committing, pushing, and a successful Pages
+deployment.
 
 ## Publish on GitHub Pages
 
@@ -79,7 +85,8 @@ flow or other app functionality.
 
 ## Editing
 
-The six `index.html` files are directly editable. Shared styles and the optional
+The six primary `index.html` files are directly editable. Keep the three legacy
+English aliases under `en/` synchronized when changing English content. Shared styles and the optional
 copy-email button are in `assets/styles.css` and `assets/site.js`. All text and
 navigation remain available without JavaScript. The copy button appears only
 when the browser supports the Clipboard API in a secure context.
