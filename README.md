@@ -49,23 +49,35 @@ https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a
 - Set **Support URL** to the support page, with the appropriate localization.
 - Keep App Privacy declarations consistent with the app's actual collection.
 
-## Policy facts checked on December 8, 2026
+## Policy facts checked on December 11, 2026
 
-The policy was drafted against the current BrainING iOS source and read-only
-PostHog project settings. No analytics settings were changed.
+The policy reflects the current BrainING iOS source and PostHog project 722051.
+On December 11, 2026, the user authorized enabling Discard client IP data
+(`anonymize_ips = true`) and disabling the GeoIP transformation; both were
+updated and verified. Historical data was not deleted.
 
 - Local hints only; the cloud hint fallback has been removed.
 - Five explicit gameplay event types; no Session Replay, screen recordings,
   UI interaction autocapture, or automatically captured screen views.
 - Random identifiers and technical SDK metadata are included in analytics.
-- The configured PostHog region is US; project IP anonymization is disabled.
+- The configured PostHog region is US. Raw IP addresses are discarded before
+  newly ingested events are stored. GeoIP enrichment is disabled both in the
+  project transformation and in the new app build (`disableGeoIp = true`).
+  PostHog still receives source IPs to serve network requests. Previously
+  stored IP/location data remains under the existing retention rules.
 - The effective configured event retention window is **24 months**, inherited
   from the current default, with deletion enabled for that default.
 - PostHog performs scheduled deletion and retains backups. The policy does
   not promise deletion exactly at the 24-month boundary.
-- There is no in-app analytics switch. The policy does not claim one exists,
-  that email automatically opts a device out, or that uninstalling deletes
-  previously collected cloud data.
+- Gameplay analytics is on by default when there is no saved choice, including
+  on upgrades. Saved opt-outs are preserved. This is an opt-out preference,
+  not proof of explicit consent. Settings → Privacy contains Help improve
+  the game and the localized policy link.
+- PostHog is initialized on launch when analytics is enabled. Turning the switch off blocks
+  new gameplay capture and calls the SDK opt-out API. Events generated while
+  disabled are dropped, not buffered. Email does not change the device switch,
+  and disabling analytics or uninstalling does not delete previously collected
+  cloud data.
 - Support is handled at the supplied Gmail address.
 - GitHub Pages logs visitor IP addresses for security. This website itself
   has no analytics scripts, form backend, cookies, or browser storage.
@@ -80,8 +92,8 @@ Provider references:
 - https://policies.google.com/privacy
 
 Recheck both language versions whenever the app, providers, retention settings,
-or contact details change. Publishing a policy does not implement a consent
-flow or other app functionality.
+or contact details change. Publishing a policy does not change app settings
+or other app functionality.
 
 ## Editing
 
